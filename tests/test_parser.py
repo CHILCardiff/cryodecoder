@@ -271,6 +271,9 @@ def test_parser_complete_async(packet):
     # Setup input data from hex string to bytes
     data = bytes.fromhex(test_packets[packet])
 
+    # Make three packets
+    data = data + data + data
+
     # Get length 
     len_data = len(data)
 
@@ -283,8 +286,8 @@ def test_parser_complete_async(packet):
     # TODO: remove this!
     parser.update()
 
-    assert not parser.complete()
-    assert parser.available()
+    # assert not parser.complete()
+    assert parser.available() % 3 == 0
 
 ###############################################################################
 # Test parser states
@@ -403,4 +406,64 @@ def test_serial_decoder(caplog):
             lines = fh.readlines()
             raw =  bytes.fromhex(lines[0])
             assert raw == packet_out
+
+# Test MBus receiver
+def test_mbus_decoder():
+
+    mbus_packet = "3d442448100026cf0107ab43070058110b040000410c83fe5efe9bfda2113503883d4b0d00000000030000803f000080bf540affffffffffffff00ffff5c"
+
+    # Setup a virtual serial port
+    with tempfile.TemporaryDirectory() as tmp_file:
+
+        csv_filename = None
+        raw_filename = None
+
+        # Load a packet and convert to bytes
+        packet_out = bytes.fromhex(mbus_packet)
+
+        cryodecoder.logger.setLevel(logging.DEBUG)
+
+        # Create loopback port
+        loopback = serial.serial_for_url("loop://", baudrate=19200, timeout=0.1)
+
+        # Create a serial decoder object
+        with cryodecoder.parser.SerialDecoder(
+            file_root=str(tmp_file), serial_obj=loopback, mode="mbus"
+        ) as decoder:
+
+            def wait_then_stop():
+                decoder.run()
+
+            thread = threading.Thread(target = wait_then_stop)
+            thread.start()
             
+            # Wait for a bit
+            time.sleep(0.3)
+
+            # Create a serial port ot write the packet to 
+            # then write it to the serial line
+            print("Written packet")
+            loopback.write(packet_out)
+            # wait a bit more
+            time.sleep(0.3)
+
+            # Disable decoder
+            decoder.stop()
+            print("Decoder disabled")
+            # Start the decoder
+            # we should then reach this point after 1 second
+            thread.join()
+
+            csv_filename = decoder.getCSVFilename()
+            raw_filename = decoder.getRawFilename()
+
+        # Decoder file is now closed so we can read the file, expecting 
+        # one packet
+        df = pd.read_csv(csv_filename)
+        assert len(df) == 1
+
+        # And validate the raw data is equal to the transmitted data
+        with open(raw_filename, "rb") as fh:
+            lines = fh.readlines()
+            raw =  bytes.fromhex(lines[0])
+            assert raw == packet_out

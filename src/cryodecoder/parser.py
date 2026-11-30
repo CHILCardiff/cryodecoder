@@ -13,7 +13,7 @@ import cryodecoder
 import cryodecoder.blocks
 import cryodecoder.exceptions
 
-cryodecoder_logger = logging.getLogger(__name__)
+cryodecoder.logger = logging.getLogger(__name__)
 
 class Parser:
     """
@@ -111,31 +111,31 @@ class Parser:
         # Define series of conditions for whether the parsing is complete
         # ------------------------------------------------------------------
         # If we are in asynchronous input mode, we keep parsing ad-infinitem
-        if self._async:
-            return False
+        # if self._async:
+        #     return False
+        # else:
+
+        # Check stack variables
+        any_bytes_remaining = any([
+            (br is not None) and (br >= 0) for br in self._bytes_remaining
+        ])
+
+        any_fields_remaining = any([
+            (br is not None) and (br >= 0) for br in self._fields_remaining
+        ])
+
+        # We need to check that there are no bytes left in the buffer
+        if len(self._buffer) == 0 and \
+            not any_bytes_remaining and \
+            not any_fields_remaining and \
+            self._state != Parser.state_appendBlock:
+            # Reset the stack
+            self.reset_stack_variables()
+            # and return complete
+            return True
         else:
-
-            # Check stack variables
-            any_bytes_remaining = any([
-                (br is not None) and (br >= 0) for br in self._bytes_remaining
-            ])
-
-            any_fields_remaining = any([
-                (br is not None) and (br >= 0) for br in self._fields_remaining
-            ])
-
-            # We need to check that there are no bytes left in the buffer
-            if len(self._buffer) == 0 and \
-                not any_bytes_remaining and \
-                not any_fields_remaining and \
-                self._state != Parser.state_appendBlock:
-                # Reset the stack
-                self.reset_stack_variables()
-                # and return complete
-                return True
-            else:
-                # otherwise we still have bytes to process
-                return False
+            # otherwise we still have bytes to process
+            return False
         
     def available(self):
         """
@@ -168,11 +168,11 @@ class Parser:
         if len(self._buffer) == 0:
             return
 
-        cryodecoder_logger.log(logging.DEBUG, f"DBG - [rI | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
+        cryodecoder.logger.log(logging.DEBUG, f"DBG - [rI | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
 
         # Invalid block
         if not self._buffer[0:1] in cryodecoder.blocks.blocks:
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - [rI] Invalid identifier {self._buffer[0:1]}, {self._fields_remaining[self._stack]}, {self._bytes_remaining[self._stack]}")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - [rI] Invalid identifier {self._buffer[0:1]}, {self._fields_remaining[self._stack]}, {self._bytes_remaining[self._stack]}")
             
             # We might have come from the end of a block with an extra field
             if self._fields_remaining[self._stack] is not None and \
@@ -202,7 +202,7 @@ class Parser:
         
         # Get block type
         block_type = cryodecoder.blocks.blocks[self._buffer[0:1]]
-        cryodecoder_logger.log(logging.DEBUG, f"DBG - [rI] Valid identifier {self._buffer[0:1]}")
+        cryodecoder.logger.log(logging.DEBUG, f"DBG - [rI] Valid identifier {self._buffer[0:1]}")
         
         # If we haven't initialised then 
         if self._init_level is None:
@@ -214,11 +214,11 @@ class Parser:
         if block_type.level.value - 1 <= self._stack:
             self._stack = block_type.level.value - 1
         else:
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - Invalid level {block_type.level.value} (stack={self._stack + 1})")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - Invalid level {block_type.level.value} (stack={self._stack + 1})")
             self.pop()
             return
         
-        cryodecoder_logger.log(logging.DEBUG, f"DBG - Setting stack to {self._stack}")
+        cryodecoder.logger.log(logging.DEBUG, f"DBG - Setting stack to {self._stack}")
 
         # Assign block type
         self._block[self._stack] = block_type()
@@ -238,7 +238,7 @@ class Parser:
 
     def state_readLength(self):
 
-        cryodecoder_logger.log(logging.DEBUG, f"DBG - [rL | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
+        cryodecoder.logger.log(logging.DEBUG, f"DBG - [rL | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
 
         length_bytes = self._block[self._stack].header.length_byte_width
         # Check if we don't have enough bytes to read in a full block
@@ -275,7 +275,7 @@ class Parser:
             self._bytes_remaining[self._stack] = legacy_byte_length
             self._block_length[self._stack] = legacy_byte_length
         else:
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - Reading {length_bytes} bytes as length={length}")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - Reading {length_bytes} bytes as length={length}")
             # Assign bytes remaining
             self._bytes_remaining[self._stack] = int.from_bytes(length, "little")
             self._block_length[self._stack] = int.from_bytes(length, "little")
@@ -301,7 +301,7 @@ class Parser:
 
     def state_readField(self):
 
-        cryodecoder_logger.log(logging.DEBUG, f"DBG - [rF | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
+        cryodecoder.logger.log(logging.DEBUG, f"DBG - [rF | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
         
         # Calculate index of the field we're dealing with
         field_index = len(self._block[self._stack].fields) - self._fields_remaining[self._stack]
@@ -310,7 +310,7 @@ class Parser:
 
         # Check if we have a payload byte
         if isinstance(field, cryodecoder.blocks.Payload):
-            cryodecoder_logger.debug("Payload field!")
+            cryodecoder.logger.debug("Payload field!")
             # Decrease field count
             self._fields_remaining[self._stack] -= 1
             # Go to readIdentifier
@@ -322,7 +322,7 @@ class Parser:
             # stay in this state
             return
         else:
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - Assinging {field.field_name} as {self._buffer[0:field.byte_width]}")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - Assinging {field.field_name} as {self._buffer[0:field.byte_width]}")
             # We have enough bytes
             field.raw = self._buffer[0:field.byte_width]
             # Decrease the field count
@@ -336,7 +336,7 @@ class Parser:
         # in an MBus block with a CI_FIELD = 0xAA as this will indicate that
         # the packet format is the original one rather than 
         if isinstance(self._block[self._stack], cryodecoder.blocks.Block_M_MBusPacket) and field.field_name == "ci_field" and (field.raw == b'\xAA' or field.raw == b'\xAC'): # Legacy packet
-            cryodecoder_logger.debug("Legacy MBus Packet")
+            cryodecoder.logger.debug("Legacy MBus Packet")
             for legacy_class in (
                 cryodecoder.blocks.Block_M_MBusPacketCryoegg2023,
                 cryodecoder.blocks.Block_M_MBusPacketCryowurst2023,
@@ -376,7 +376,7 @@ class Parser:
             
     def state_appendBlock(self):
 
-        cryodecoder_logger.log(logging.DEBUG, f"DBG - [aB | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
+        cryodecoder.logger.log(logging.DEBUG, f"DBG - [aB | fields({self._fields_remaining}), bytes({self._bytes_remaining})]")
             
         # Save the block
         block = self._block[self._stack]
@@ -390,7 +390,7 @@ class Parser:
             self._stack += 1
             # implicit guarantee that L2 and L3 blocks are of type BlockChildren - TODO: worth checking?
             self._block[self._stack].add_child(block)
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - Assigned {block} to {self._block[self._stack]}")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - Assigned {block} to {self._block[self._stack]}")
 
             # fields == 0 -> no more fields, bytes == 0 -> no more blocks
             if self._fields_remaining[self._stack] == 0 and \
@@ -413,8 +413,8 @@ class Parser:
 
             # Append block to top level
             self._blocks.append((self._last_timestamp, block))
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - Assigned {block} to parser stack")
-            cryodecoder_logger.log(logging.DEBUG, f"DBG - [{len(self._buffer)}] {self._buffer}")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - Assigned {block} to parser stack")
+            cryodecoder.logger.log(logging.DEBUG, f"DBG - [{len(self._buffer)}] {self._buffer}")
 
             # Reset variables
             self.reset_stack_variables()
@@ -994,12 +994,12 @@ class CSVLogger(LoggerBase):
         """
 
         # Logging block
-        cryodecoder_logger.debug(f"Logging block [{type(block)}]")
+        cryodecoder.logger.debug(f"Logging block [{type(block)}]")
         # Write columns to CSV
         values = []
         for column in self.csv_columns:
             val = column.getFormattedValue(block)
-            cryodecoder_logger.debug(f"Col {type(column)}={val}") 
+            cryodecoder.logger.debug(f"Col {type(column)}={val}") 
             values.append(val)
         values.insert(0, f"{time.strftime("%Y-%m-%d %H:%M:%S")}")
         for idx, value in enumerate(values):
@@ -1189,7 +1189,7 @@ class SerialDecoder(CSVLogger):
                         comment = ""
                     else:
                         # append byte to parser
-                        cryodecoder_logger.debug(f"DBG - {byte.hex()} -> {byte.decode("ascii") if byte[0] < 128 and byte[0] > 32 else f"({byte[0]})"}")
+                        cryodecoder.logger.debug(f"DBG - {byte.hex()} -> {byte.decode("ascii") if byte[0] < 128 and byte[0] > 32 else f"({byte[0]})"}")
                         self._parser.push(byte)
                         self._parser.update()
 
@@ -1208,6 +1208,9 @@ class SerialDecoder(CSVLogger):
                 if self._parser.available():
                     self.__processBlocks()
 
+            except UnicodeDecodeError:
+                continue
+
             except KeyboardInterrupt:
                 self.stop()
                 break
@@ -1225,20 +1228,48 @@ class SerialDecoder(CSVLogger):
         self._running = True
 
         while self.running():
+            
             try:
+                
                 length = self._serial.read(1)
+
+                # Check whether we got one..
+                if len(length) == 1:
+                    self.output_raw.write(f"{int.from_bytes(length):02x}")
+                    self.output_raw.flush()
+                else: # skip to reading again
+                    continue
+
+                # Then read the packet
                 packet = self._serial.read(length[0])
 
+                if len(packet):
+                    self.output_raw.write(f"{packet.hex()}")
+                    self.output_raw.flush()
+                                    
+
+                cryodecoder.logger.debug(f"Raw packet: {packet.hex()}")
+
                 # Synthesize an MBus packet
-                mbus_header = b'M' + int.to_bytes(length[0] + 1) + b'\0'
-                mbus_packet = mbus_header + packet
-                # FORCE RSSI BUG
-                mbus_packet = mbus_packet[0:-1]
-                mbus_packet += b'B'
+                # -------------------------
+                # Channel ID
+                channel = b'\x00'
+                # Header
+                mbus_header = b'M' + int.to_bytes(length[0] + len(channel))
+                # Synthesize packet
+                mbus_packet = mbus_header + channel + packet
+                # # FORCE RSSI BUG
+                # mbus_packet = mbus_packet[0:-1]
+                # mbus_packet += b'B'
+
+                cryodecoder.logger.debug(f"MBus message: {mbus_packet.hex()}")
 
                 self._parser.push(mbus_packet)
                 while (not self._parser.complete()):
                     self._parser.update()
+                self._parser.update()
+
+                cryodecoder.logger.debug(f"Finished reading MBus message ({self._parser.available()} blocks available)")
 
                 if self._parser.available():
                     self.__processBlocks()
@@ -1247,10 +1278,13 @@ class SerialDecoder(CSVLogger):
                 continue
 
             except KeyboardInterrupt:
-                self._running = False
-                self._serial.close()
-                self.save()
-                return
+                self.stop()
+                break
+        
+        self._running = False
+        self._serial.close()
+        self.save()
+        return
 
 
     def run(self):
@@ -1476,7 +1510,7 @@ def parser_main():
     args = parser.parse_args()
 
     if args.debug:
-        cryodecoder_logger.setLevel(logging.DEBUG)
+        cryodecoder.logger.setLevel(logging.DEBUG)
 
     if args.type == "serial":
 
