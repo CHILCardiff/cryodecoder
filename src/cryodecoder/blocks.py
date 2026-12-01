@@ -447,6 +447,13 @@ class Block(ABC):
     def __len__(self) -> int:
         return self.header.length() + self.count_field_bytes()
 
+    def __eq__(self, other) -> bool:
+        # Check whether the blocks are the same by converting to bytes
+        if isinstance(other, Block):
+            return self.to_bytes() == other.to_bytes()
+        else:
+            return False
+
     def to_bytes(self) -> bytes:
         field_bytes = b''
         for field in self.fields:

@@ -9,4 +9,6 @@ Parse and construct binary packet formats for CHIL instruments.
    serial
    file
    blocks/blocks
+   reference/example
    API (cryodecoder) <reference/index>
+

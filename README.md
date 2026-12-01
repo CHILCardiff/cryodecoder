@@ -60,3 +60,16 @@ python -m pip install -e .
 ```
 
 Once this has completed, you should succesfully be able to run `cryodecoder` from within the virtual environment.
+
+## Tests
+A suite of tests can be found in the `tests/` folder which are designed to be run using the [pytest](https://docs.pytest.org/en/stable/) framework. The tests can be run with the following command.
+
+```bash
+pytest tests/
+```
+
+Code coverage of the tests can be run using the [pytest-cov](https://pytest-cov.readthedocs.io/en/latest/index.html) module:
+
+```bash
+pytest --cov=cryodecoder tests/ --cov-report=term-missing
+```
