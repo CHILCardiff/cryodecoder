@@ -7,12 +7,13 @@ import cryodecoder.exceptions
 def test_block_instance_variables():
 
     class TestBlock(cryodecoder.blocks.Block):
+        identifier = b'!'
         field = cryodecoder.blocks.UnsignedIntField(0, 1)
 
     blockA = TestBlock()
     blockB = TestBlock()
 
-    assert blockA != blockB
+    assert blockA == blockB
 
 def test_block_field_checking():
 
