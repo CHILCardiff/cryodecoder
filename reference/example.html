@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example usage (Python API) &#8212; cryodecoder 0.2 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=f6d3da1f"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/example';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API: cryodecoder" href="index.html" />
+    <link rel="prev" title="Parser logic" href="../blocks/parser.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="cryodecoder 0.2 documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="cryodecoder 0.2 documentation - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../setup.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../serial.html">Serial decoding (USB)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../csv/logfile.html">CSV format</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../file.html">Decoding *.log files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../blocks/blocks.html">Instrument data protocol</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../blocks/level3.html">Level 3 blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../blocks/level2.html">Level 2 blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../blocks/level1.html">Level 1 blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../blocks/legacy.html">Legacy blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../blocks/parser.html">Parser logic</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Example usage (Python API)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="index.html">API (cryodecoder)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="blocks.html">cryodecoder.blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cloudloop.html">cryodecoder.cloudloop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parser.html">cryodecoder.parser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">cryodecoder.exceptions</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/reference/example.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Example usage (Python API)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-listing">Code listing</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="example-usage-python-api">
+<span id="python-example"></span><h1>Example usage (Python API)<a class="headerlink" href="#example-usage-python-api" title="Link to this heading">#</a></h1>
+<p>A typical use of the cryodecoder Python API is to parse data from a set of blocks from CHIL dataloggers and instruments. This example takes a set of CHIL datalogger blocks that were transmitted over the satellite link, parses them and prints out the record of temperature data.</p>
+<p>To start with, we need to import the <cite>cryodecoder</cite> module (and submodules). We also use the <cite>datetime</cite> module in this example, so import we import that too.
+Noramlly we would load the data from an external source such as a file or download it from Cloudloop (see <code class="xref py py-func docutils literal notranslate"><span class="pre">get_message_from_cloudloop</span></code>). For simplicity, in this example we load the data as a hexadecimal string directly into the program.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cryodecoder</span><span class="o">,</span><span class="w"> </span><span class="nn">cryodecoder.parser</span><span class="o">,</span><span class="w"> </span><span class="nn">cryodecoder.blocks</span>
+<span class="c1"># Other libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="s2">"447100315349544058056b005226450c454c6d449c9c31c100000000560e2b7200000000880eb031f00aa831420640038007003e4d3e0244244810a026cf0107ab43072ff90f450f7cff410c50fef9fcc6fe55fe3d423efd4b0d8583fe3e03458200000000c842540a37002200e6031f001300a8446500315349545556056b005226450c174e6d4476a232c100000000560e127200000000f019a031581690314206c0038007c03e4d3201442448320026ce0107ab430791c00f720ffbff410c5eff8effcd02fe0d0003a2c24b0da043023e00ed7100000000c80096447100315349542e56056b005226450c88516d4471b132c100000000560e2e7200000000380eb831f00ab03142068003800840404d3e01442448130026cf0107ab43072d2810710f43ff410c5ffecafd1501fe2fb4277fe74b0dbf46013c00ed7100000000c842540ae800830373018600810082"</span>
+</pre></div>
+</div>
+<p>Now that we have imported the <cite>cryodecoder</cite> module and loaded in some data, we can parse it using the <a class="reference internal" href="parser.html#cryodecoder.parser.Parser" title="cryodecoder.parser.Parser"><code class="xref py py-class docutils literal notranslate"><span class="pre">Parser</span></code></a> object. To do this, we create an instance of the parser, convert our hexadecimal data to bytes and send this to it. Once the parser has the data, we then process it until the parser has finished.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup a parser object</span>
+<span class="n">parser</span> <span class="o">=</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">Parser</span><span class="p">()</span>
+
+<span class="c1"># Assign the data to it</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+
+<span class="c1"># And parse it until complete</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="n">parser</span><span class="o">.</span><span class="n">complete</span><span class="p">():</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>We can check whether the Parser has found any data using the <a class="reference internal" href="parser.html#cryodecoder.parser.Parser.available" title="cryodecoder.parser.Parser.available"><code class="xref py py-meth docutils literal notranslate"><span class="pre">available()</span></code></a> method, which will return the number of blocks currently stored in the buffer. We can then use the <a class="reference internal" href="parser.html#cryodecoder.parser.Parser.read" title="cryodecoder.parser.Parser.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a> method to store these blocks locally.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make a list of blocks</span>
+<span class="n">blocks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="n">parser</span><span class="o">.</span><span class="n">available</span><span class="p">():</span>
+    <span class="c1"># Read each available block (and the time it was parsed)</span>
+    <span class="n">timestamp_at_parsing</span><span class="p">,</span> <span class="n">block</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="c1"># Because we're parsing all the blocks at once, we discard the tiemstamp</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Doing this every time we want to read data from a hexadecimal string could become a bit tiresome, so there is a handy <a class="reference internal" href="index.html#cryodecoder.parse_hex" title="cryodecoder.parse_hex"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse_hex()</span></code></a> method which achieve the same outcome as the above</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">blocks_alternative</span> <span class="o">=</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">parse_hex</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="c1"># Check that the data is the same</span>
+<span class="k">assert</span> <span class="n">blocks_alternative</span> <span class="o">==</span> <span class="n">blocks</span>
+</pre></div>
+</div>
+<p>Now that we have loaded our data into a local variable <cite>blocks</cite>, we can start to process it. In this example, we are aiming to get the time the data was received, which instrument ID it was received from and the temperature recorded by that instrument.</p>
+<p>For simplicity in this example, we are going to assume that we are only dealing with <a class="reference internal" href="blocks.html#cryodecoder.blocks.Block_D_Datalogger" title="cryodecoder.blocks.Block_D_Datalogger"><code class="xref py py-class docutils literal notranslate"><span class="pre">Block_D_Datalogger</span></code></a> blocks. In reality, there may be other block types that need to be considered (such as <a class="reference internal" href="blocks.html#cryodecoder.blocks.Block_R_Receiver" title="cryodecoder.blocks.Block_R_Receiver"><code class="xref py py-class docutils literal notranslate"><span class="pre">Block_R_Receiver</span></code></a>).</p>
+<p>To give the example a bit of structure and separate out our code, we are going to write a function <cite>get_time_id_temp()</cite> which strips the time, instrument ID and temperature from a <cite>Block_D_Datalogger</cite> block. The purpose of the function is to find and strip the relevant data from different levels. The function defintion is split across multiple blocks below as we build the function up and explain different sections. We start by checking that we are dealing with the type of block that we expect:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_time_id_temp</span><span class="p">(</span><span class="n">block</span> <span class="p">:</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_D_Datalogger</span><span class="p">):</span>
+
+    <span class="c1"># Check we have the right type of block</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_D_Datalogger</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Not a Block_D_Datalogger block!"</span><span class="p">)</span>
+
+    <span class="c1"># Temporary variables to store the fields we are looking for</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="kc">None</span><span class="p">;</span> <span class="nb">id</span> <span class="o">=</span> <span class="kc">None</span><span class="p">;</span> <span class="n">temperature</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+<p>Once we’ve checked that we have the right type of block, we can try and find the timestamp at which the data was received which should be a member of the <cite>Block_D_Datalogger</cite> class. We then convert the 32-bit integer to a datetime object for convenience.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The timestamp is contained in the top level of the datalogger block and</span>
+<span class="c1"># is stored as a 32-bit integer (seconds since Unix epoch 1970-01-01</span>
+<span class="c1"># 00:00:00)</span>
+<span class="n">time_raw</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">value</span>
+<span class="c1"># Convert the time to a datetime object with a UTC timestamp</span>
+<span class="n">time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">time_raw</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">UTC</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The next piece of the puzzle is to get the instrument ID. This is actually stored in the MBus modem used by CHIL instruments and so we need to check whether we have an MBus packet within our <cite>Block_D_Datalogger</cite> object.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The instrument ID is contained within the MBus block (M) which is a</span>
+<span class="c1"># child of the datalogger block.</span>
+<span class="n">mbus_block</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">getChild</span><span class="p">(</span><span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_M_MBusPacket</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <cite>getChild()</cite> method is useful to find a specific nested block (there should only be one child of each type). If no child is found, the method returns <cite>None</cite>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># As good practice, we deal with the case where no MBus is available by</span>
+<span class="c1"># raising an exception.</span>
+<span class="k">if</span> <span class="n">mbus_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No MBus block in data!"</span><span class="p">)</span>
+
+<span class="c1"># Get the instrument ID from the block</span>
+<span class="n">id_raw</span> <span class="o">=</span> <span class="n">mbus_block</span><span class="o">.</span><span class="n">uid</span><span class="o">.</span><span class="n">value</span>
+<span class="c1"># and convert it to an eight-character hexadecimal string</span>
+<span class="nb">id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">id_raw</span><span class="si">:</span><span class="s2">08x</span><span class="si">}</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Now that we have got the ID, we can find the temperature. This is stored within a <a class="reference internal" href="blocks.html#cryodecoder.blocks.Block_C_CHIL" title="cryodecoder.blocks.Block_C_CHIL"><code class="xref py py-class docutils literal notranslate"><span class="pre">Block_C_CHIL</span></code></a> block, which we can expect to find within the MBus packet. We use the <cite>getChild()</cite> method again to look for this and retrieve the temperature data</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Finally, we need to find the temperature. This should be within a CHIL</span>
+<span class="c1"># block within the MBus block.</span>
+<span class="n">chil_block</span> <span class="o">=</span> <span class="n">mbus_block</span><span class="o">.</span><span class="n">getChild</span><span class="p">(</span><span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_C_CHIL</span><span class="p">)</span>
+
+<span class="c1"># Again, we'll check that it exists...</span>
+<span class="k">if</span> <span class="n">chil_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No CHIL block in data!"</span><span class="p">)</span>
+
+<span class="c1"># Then we can strip the temperature value</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="n">chil_block</span><span class="o">.</span><span class="n">temperature_tmp117</span><span class="o">.</span><span class="n">convertedValue</span>
+
+<span class="c1"># Finish up the funcion by return the values we found</span>
+<span class="k">return</span> <span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temperature</span>
+</pre></div>
+</div>
+<p>A complete listing of the <cite>get_time_id_temp()</cite> function can be found at the bottom of the page.</p>
+<p>We can use the function we have just created to get the data from each block that we loaded earlier. This is done fairly trivially by looping over each block and storing the returned values.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Iterate over each block, keeping track of the order with enumerate</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">blocks</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span> <span class="c1"># catch any errors with the block if data isn't available</span>
+        <span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">get_time_id_temp</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+        <span class="c1"># Store data in our array</span>
+        <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="n">timestamps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
+        <span class="n">temperatures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a Block_D_Datalogger block!"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing data in block #</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Finally, we can print out the data we have collected.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print out the data</span>
+<span class="k">for</span> <span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temp</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">timestamps</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">temperatures</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temp</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If everything has worked successfully, you should see the following output</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">2026</span><span class="o">-</span><span class="mi">11</span><span class="o">-</span><span class="mi">24</span> <span class="mi">09</span><span class="p">:</span><span class="mi">26</span><span class="p">:</span><span class="mi">24</span><span class="o">+</span><span class="mi">00</span><span class="p">:</span><span class="mi">00</span> <span class="n">cf26a010</span> <span class="o">-</span><span class="mf">1.03125</span>
+<span class="mi">2026</span><span class="o">-</span><span class="mi">11</span><span class="o">-</span><span class="mi">24</span> <span class="mi">09</span><span class="p">:</span><span class="mi">18</span><span class="p">:</span><span class="mi">13</span><span class="o">+</span><span class="mi">00</span><span class="p">:</span><span class="mi">00</span> <span class="n">ce260032</span> <span class="o">-</span><span class="mf">0.0390625</span>
+<span class="mi">2026</span><span class="o">-</span><span class="mi">11</span><span class="o">-</span><span class="mi">24</span> <span class="mi">09</span><span class="p">:</span><span class="mi">17</span><span class="p">:</span><span class="mi">34</span><span class="o">+</span><span class="mi">00</span><span class="p">:</span><span class="mi">00</span> <span class="n">cf260013</span> <span class="o">-</span><span class="mf">1.4765625</span>
+</pre></div>
+</div>
+<p>Congratulations! For more information, refer to the <a class="reference internal" href="index.html#api-reference"><span class="std std-ref">full API</span></a>. Happy cryodecoding…</p>
+<section id="code-listing">
+<h2>Code listing<a class="headerlink" href="#code-listing" title="Link to this heading">#</a></h2>
+<p>Complete listing of the example above (with valid indentation) for easier copy-and-pasting!</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cryodecoder</span><span class="o">,</span><span class="w"> </span><span class="nn">cryodecoder.parser</span><span class="o">,</span><span class="w"> </span><span class="nn">cryodecoder.blocks</span>
+<span class="c1"># Other libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="c1"># Load in a set of example data (this is made up of multiple blocks).</span>
+<span class="n">data</span> <span class="o">=</span> <span class="s2">"447100315349544058056b005226450c454c6d449c9c31c100000000560e2b7200000000880eb031f00aa831420640038007003e4d3e0244244810a026cf0107ab43072ff90f450f7cff410c50fef9fcc6fe55fe3d423efd4b0d8583fe3e03458200000000c842540a37002200e6031f001300a8446500315349545556056b005226450c174e6d4476a232c100000000560e127200000000f019a031581690314206c0038007c03e4d3201442448320026ce0107ab430791c00f720ffbff410c5eff8effcd02fe0d0003a2c24b0da043023e00ed7100000000c80096447100315349542e56056b005226450c88516d4471b132c100000000560e2e7200000000380eb831f00ab03142068003800840404d3e01442448130026cf0107ab43072d2810710f43ff410c5ffecafd1501fe2fb4277fe74b0dbf46013c00ed7100000000c842540ae800830373018600810082"</span>
+
+<span class="c1"># Setup a parser object</span>
+<span class="n">parser</span> <span class="o">=</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">parser</span><span class="o">.</span><span class="n">Parser</span><span class="p">()</span>
+
+<span class="c1"># Assign the data to it</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+
+<span class="c1"># And parse it until complete</span>
+<span class="k">while</span> <span class="ow">not</span> <span class="n">parser</span><span class="o">.</span><span class="n">complete</span><span class="p">():</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+
+<span class="c1"># Make a list of blocks</span>
+<span class="n">blocks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="n">parser</span><span class="o">.</span><span class="n">available</span><span class="p">():</span>
+    <span class="c1"># Read each available block (and the time it was parsed)</span>
+    <span class="n">timestamp_at_parsing</span><span class="p">,</span> <span class="n">block</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="c1"># Because we're parsing all the blocks at once, we discard the tiemstamp</span>
+    <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+
+<span class="c1"># We would achieve the same thing in this instance by using parse_hex()</span>
+<span class="n">blocks_alternative</span> <span class="o">=</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">parse_hex</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># Check that these are the same by using an assert statement</span>
+<span class="k">assert</span> <span class="n">blocks</span> <span class="o">==</span> <span class="n">blocks_alternative</span>
+
+<span class="c1"># We don't know what type of data we have in the blocks we have loaded.</span>
+<span class="c1"># We're interested in temperature data so will loop through the blocks</span>
+<span class="c1"># and try to find the TMP117 data contained in the CHIL (C) block.</span>
+
+<span class="c1"># We'll assume that we are dealing with datalogger (D) blocks and not</span>
+<span class="c1"># worry about legacy packet types for now. To begin, we write a function</span>
+<span class="c1"># that takes datalogger blocks and gets the three fields we are interested in.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_time_id_temp</span><span class="p">(</span><span class="n">block</span> <span class="p">:</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_D_Datalogger</span><span class="p">):</span>
+
+    <span class="c1"># Check we have the right type of block</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_D_Datalogger</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Not a Block_D_Datalogger block!"</span><span class="p">)</span>
+
+    <span class="c1"># Temporary variables to store the fields we are looking for</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="kc">None</span><span class="p">;</span> <span class="nb">id</span> <span class="o">=</span> <span class="kc">None</span><span class="p">;</span> <span class="n">temperature</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># The timestamp is contained in the top level of the datalogger block and</span>
+    <span class="c1"># is stored as a 32-bit integer (seconds since Unix epoch 1970-01-01</span>
+    <span class="c1"># 00:00:00)</span>
+    <span class="n">time_raw</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">value</span>
+    <span class="c1"># Convert the time to a datetime object with a UTC timestamp</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">time_raw</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">UTC</span><span class="p">)</span>
+
+    <span class="c1"># The instrument ID is contained within the MBus block (M) which is a</span>
+    <span class="c1"># child of the datalogger block.</span>
+    <span class="n">mbus_block</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">getChild</span><span class="p">(</span><span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_M_MBusPacket</span><span class="p">)</span>
+
+    <span class="c1"># As good practice, we deal with the case where no MBus is available by</span>
+    <span class="c1"># raising an exception.</span>
+    <span class="k">if</span> <span class="n">mbus_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No MBus block in data!"</span><span class="p">)</span>
+
+    <span class="c1"># Get the instrument ID from the block</span>
+    <span class="n">id_raw</span> <span class="o">=</span> <span class="n">mbus_block</span><span class="o">.</span><span class="n">uid</span><span class="o">.</span><span class="n">value</span>
+    <span class="c1"># and convert it to an eight-character hexadecimal string</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">id_raw</span><span class="si">:</span><span class="s2">08x</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="c1"># Finally, we need to find the temperature. This should be within a CHIL</span>
+    <span class="c1"># block within the MBus block.</span>
+    <span class="n">chil_block</span> <span class="o">=</span> <span class="n">mbus_block</span><span class="o">.</span><span class="n">getChild</span><span class="p">(</span><span class="n">cryodecoder</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">Block_C_CHIL</span><span class="p">)</span>
+
+    <span class="c1"># Again, we'll check that it exists...</span>
+    <span class="k">if</span> <span class="n">chil_block</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No CHIL block in data!"</span><span class="p">)</span>
+
+    <span class="c1"># Then we can strip the temperature value</span>
+    <span class="n">temperature</span> <span class="o">=</span> <span class="n">chil_block</span><span class="o">.</span><span class="n">temperature_tmp117</span><span class="o">.</span><span class="n">convertedValue</span>
+
+    <span class="c1"># Return the values</span>
+    <span class="k">return</span> <span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temperature</span>
+
+<span class="c1"># Before applying our new function to each block, we create empty lists to</span>
+<span class="c1"># store the instrument ID, timestamp and temperature</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">timestamps</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">temperatures</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="c1"># Iterate over each block, keeping track of the order with enumerate</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">blocks</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span> <span class="c1"># catch any errors with the block if data isn't available</span>
+        <span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">get_time_id_temp</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+        <span class="c1"># Store data in our array</span>
+        <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="n">timestamps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
+        <span class="n">temperatures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a Block_D_Datalogger block!"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing data in block #</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Print out the data</span>
+<span class="k">for</span> <span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temp</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">timestamps</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">temperatures</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">temp</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../blocks/parser.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Parser logic</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">API: cryodecoder</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-listing">Code listing</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By J. D. Hawkins, L. Craw, M. R. Prior-Jones, P. Biggs
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, CHIL (Cryospheric and Hydrological Instrumentation Laboratory), Cardiff University.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
